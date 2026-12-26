@@ -421,4 +421,5 @@ def ask(data: dict, request: Request):
     return {k: answer[k] for k in ("answer", "sources")}
 
 
-app.mount("/", StaticFiles(directory="public", html=True), name="ui")
+if not os.getenv("VERCEL"):
+    app.mount("/", StaticFiles(directory="public", html=True), name="ui")
