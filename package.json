@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "scripts": {
+    "build": "esbuild ui.jsx --bundle --minify --outfile=public/app.js --loader:.woff2=file --external:/hills.svg"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

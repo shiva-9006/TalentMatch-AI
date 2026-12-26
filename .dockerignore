@@ -1,0 +1,6 @@
+*
+!main.py
+!engine.py
+!public/
+!public/**
+!requirements.txt

@@ -1,0 +1,10 @@
+.pdfreader/
+.lib/
+node_modules/
+*.db*
+__pycache__/
+.env
+*.log
+
+.venv/
+TalentMatch-AI.zip
