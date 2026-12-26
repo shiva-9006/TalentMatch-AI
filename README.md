@@ -4,6 +4,12 @@ A local recruiting portfolio app with a React UI, FastAPI endpoints and a LangGr
 
 ## Portfolio demo
 
+[Launch TalentMatch AI](https://shiva-9006.github.io/TalentMatch-AI/) on GitHub Pages. This interactive version runs in your browser. PDF.js extracts text locally, and portfolio.js implements skill matching, search and stage changes. Refresh to restore the sample dataset. The Pages build does not run the Python backend or call an LLM.
+
+To rebuild the Pages version after installing dependencies, run `python portfolio_seed.py`, `npm run build` and `node pages.mjs`. Publish the docs directory.
+
+## Python server demo mode
+
 With PUBLIC_DEMO=1 each browser gets a separate temporary SQLite workspace with fictional examples. Use sample data only. Access expires after an hour or on restart. The next API request clears expired files. The hosted demo uses local matching and excerpt retrieval without external AI services.
 
 ## Open locally

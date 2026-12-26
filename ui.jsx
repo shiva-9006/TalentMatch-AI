@@ -58,6 +58,8 @@ const initials = (n) =>
     .join("")
     .toUpperCase();
 const request = async (path, method = "GET", body) => {
+  if (window.portfolioRequest)
+    return window.portfolioRequest(path, method, body);
   const file = body instanceof FormData;
   const res = await fetch("/api/" + path, {
     method,
@@ -864,7 +866,13 @@ function App() {
                 ))}
             {(isJob || modal === "Upload resume") && (
               <form onSubmit={submit}>
-                {data.demo && <p>Public demo · Use fictional data only. Your browser session expires after one hour or a server restart.</p>}
+                {data.demo && (
+                  <p>
+                    {window.portfolioRequest
+                      ? "Browser demo · Files stay in this tab. Refresh to reset."
+                      : "Public demo · Use fictional data only. Your browser session expires after one hour or a server restart."}
+                  </p>
+                )}
                 {!isJob && (
                   <>
                     <label className="drop">
